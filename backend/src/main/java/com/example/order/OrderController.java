@@ -21,7 +21,7 @@ public class OrderController {
                     request.getCustomerId(),
                     request.getQuantity(),
                     request.getUnitPrice());
-            return ResponseEntity.status(HttpStatus.OK).body(order);
+            return ResponseEntity.status(HttpStatus.CREATED).body(order);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
